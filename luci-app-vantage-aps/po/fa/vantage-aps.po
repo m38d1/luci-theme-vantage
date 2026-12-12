@@ -65,9 +65,7 @@ msgstr ""
 msgid ""
 "A router you let in can fetch this device's report (its Wi-Fi networks, "
 "clients and wired hosts) over SSH, and nothing else."
-msgstr ""
-"روتری که اجازه‌اش را بدهید می‌تواند گزارش این دستگاه (شبکه‌های بی‌سیم، کارخواهان "
-"و میزبان‌های سیمی آن) را از راه SSH بگیرد و نه چیز دیگری."
+msgstr "روتری که اجازه‌اش را بدهید می‌تواند گزارش این دستگاه (شبکه‌های Wi-Fi، کارخواهان و میزبان‌های سیمی آن) را از راه SSH بگیرد و نه چیز دیگری."
 
 #: luci-app-vantage-aps/htdocs/luci-static/resources/view/vantage/aps.js:626
 msgid "Access point %s, SSH port %d."
@@ -288,10 +286,7 @@ msgid ""
 "Pair access points with a router so its dashboard shows their Wi-Fi and "
 "wired clients. Both need Vantage; nothing is shared until a code is pasted "
 "on each."
-msgstr ""
-"نقاط دسترسی را با یک روتر جفت کنید تا داشبوردش کارخواهان بی‌سیم و سیمی آن‌ها "
-"را نشان دهد. هر دو باید Vantage داشته باشند؛ تا وقتی یک کد روی هرکدام "
-"چسبانده نشود چیزی به اشتراک گذاشته نمی‌شود."
+msgstr "نقاط دسترسی را با یک روتر جفت کنید تا داشبوردش کارخواهان Wi-Fi و سیمی آن‌ها را نشان دهد. هر دو باید Vantage داشته باشند؛ تا وقتی یک کد روی هرکدام چسبانده نشود چیزی به اشتراک گذاشته نمی‌شود."
 
 #: luci-app-vantage-aps/htdocs/luci-static/resources/view/vantage/aps.js:438
 msgid "Paired access points"
@@ -333,15 +328,15 @@ msgstr "در حال گزارش‌دهی، %s"
 #: luci-app-vantage-aps/htdocs/luci-static/resources/view/vantage/aps.js:705
 #: luci-app-vantage-aps/htdocs/luci-static/resources/view/vantage/aps.js:718
 msgid "Revoke"
-msgstr "لغو"
+msgstr "ابطال"
 
 #: luci-app-vantage-aps/htdocs/luci-static/resources/view/vantage/aps.js:704
 msgid "Revoke %s"
-msgstr "لغو %s"
+msgstr "ابطال %s"
 
 #: luci-app-vantage-aps/htdocs/luci-static/resources/view/vantage/aps.js:716
 msgid "Revoke router"
-msgstr "لغو روتر"
+msgstr "ابطال روتر"
 
 #: luci-app-vantage-aps/htdocs/luci-static/resources/view/vantage/aps.js:773
 msgid "Router %s."
@@ -503,10 +498,7 @@ msgid ""
 "This device's SSH keys (/etc/dropbear/authorized_keys) cannot be read, or "
 "are larger than 256 KiB. Which routers can read this device is not known, so "
 "pairing is off."
-msgstr ""
-"کلیدهای SSH این دستگاه (/etc/dropbear/authorized_keys) یا خوانده نمی‌شوند یا "
-"بزرگ‌تر از ۲۵۶ KiB هستند. معلوم نیست کدام روترها می‌توانند این دستگاه را "
-"بخوانند، پس جفت‌سازی خاموش است."
+msgstr "کلیدهای SSH این دستگاه (/etc/dropbear/authorized_keys) یا خوانده نمی‌شوند یا بزرگ‌تر از 256 KiB هستند. معلوم نیست کدام روترها می‌توانند این دستگاه را بخوانند، پس جفت‌سازی خاموش است."
 
 #: luci-app-vantage-aps/htdocs/luci-static/resources/view/vantage/aps.js:628
 msgid "This does not look like an access point's reply yet."

@@ -19,7 +19,7 @@ msgstr[1] "%d نگاشت پورت IPv4"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6670
 msgid "%d MHz (%d–%d MHz)"
-msgstr "%d MHz (%d تا %d MHz)"
+msgstr "%d MHz (%d–%d MHz)"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:119
 msgid "%d SSID broadcasting"
@@ -141,8 +141,8 @@ msgstr "%d همتا"
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:111
 msgid "%d radio down"
 msgid_plural "%d radios down"
-msgstr[0] "%d رادیو خاموش"
-msgstr[1] "%d رادیو خاموش"
+msgstr[0] "%d رادیو برپا نیست"
+msgstr[1] "%d رادیو برپا نیست"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:115
 msgid "%d radio off"
@@ -193,7 +193,7 @@ msgstr[1] "%d سال پیش"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4941
 msgid "%d–%d MHz of the %d–%d MHz band"
-msgstr "%d تا %d MHz از باند %d تا %d MHz"
+msgstr "%d–%d MHz از باند %d–%d MHz"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6006
 msgid "%s (%s)"
@@ -252,7 +252,7 @@ msgstr "%s پیش"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:136
 msgid "%s at %s; below %s roaming and throughput suffer"
-msgstr "%s در %s؛ زیر %s گردش و گذردهی افت می‌کند"
+msgstr "%s در %s؛ زیر %s رومینگ و گذردهی افت می‌کند"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:86
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4619
@@ -271,11 +271,11 @@ msgstr "%s dBm"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/names.js:333
 msgid "%s device"
-msgstr "%s دستگاه"
+msgstr "دستگاه %s"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:189
 msgid "%s device on a newer radio; uses more airtime per byte"
-msgstr "%s دستگاه روی رادیویی نوتر؛ برای هر بایت زمان هوایی بیشتری مصرف می‌کند"
+msgstr "دستگاه %s روی رادیویی نوتر؛ برای هر بایت زمان هوایی بیشتری مصرف می‌کند"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6748
 msgid "%s error"
@@ -515,11 +515,11 @@ msgstr "+%d دیگر"
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5213
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5584
 msgid "1 client"
-msgstr "۱ کارخواه"
+msgstr "1 کارخواه"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5474
 msgid "1 connected"
-msgstr "۱ متصل"
+msgstr "1 متصل"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4168
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4231
@@ -528,28 +528,28 @@ msgstr "۱ متصل"
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5473
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5954
 msgid "1 device"
-msgstr "۱ دستگاه"
+msgstr "1 دستگاه"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:297
 msgid "1 older device (Wi-Fi 4 or earlier) slows airtime"
-msgstr "۱ دستگاه قدیمی (Wi-Fi 4 یا کهنه‌تر) زمان هوایی را کند می‌کند"
+msgstr "1 دستگاه قدیمی (Wi-Fi 4 یا کهنه‌تر) زمان هوایی را کند می‌کند"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5764
 msgid "1 peer"
-msgstr "۱ همتا"
+msgstr "1 همتا"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4922
 msgid "1 radio"
-msgstr "۱ رادیو"
+msgstr "1 رادیو"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:158
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/firewall.js:237
 msgid "1 thing needs attention"
-msgstr "۱ چیز نیاز به توجه دارد"
+msgstr "1 چیز نیاز به توجه دارد"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3654
 msgid "1 wired"
-msgstr "۱ سیمی"
+msgstr "1 سیمی"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/wifi.js:12
 msgctxt "vantage"
@@ -1161,7 +1161,7 @@ msgstr ""
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3052
 msgctxt "vantage"
 msgid "Full"
-msgstr "پر"
+msgstr "کامل"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/fmt.js:70
 msgctxt "vantage"
@@ -1226,7 +1226,7 @@ msgstr "سیگنال خوب %s"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3065
 msgid "Grid"
-msgstr "شبکه"
+msgstr "شطرنجی"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/firewall.js:126
 msgid "HTTP (port 80)"
@@ -1409,7 +1409,7 @@ msgstr "چیدمان بازنشانی شد"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5597
 msgid "Left %s"
-msgstr "مانده %s"
+msgstr "%s رفت"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:189
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5599
@@ -1466,7 +1466,7 @@ msgstr "میانگین بار"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4565
 msgid "Load average over 1, 5 and 15 minutes"
-msgstr "میانگین بار در ۱، ۵ و ۱۵ دقیقه"
+msgstr "میانگین بار در 1، 5 و 15 دقیقه"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4601
 msgid "Load avg %s"
@@ -1521,7 +1521,7 @@ msgstr "Mbit/s"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:74
 msgid "Measuring over the next poll"
-msgstr "سنجش در نظرسنجی بعدی"
+msgstr "سنجش در نوبت خواندن بعدی"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:74
 msgid "Measuring…"
@@ -1768,7 +1768,7 @@ msgstr "بی‌سیگنال"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:132
 msgid "No stations are associated right now"
-msgstr "هم‌اکنون هیچ ایستگاهی وابسته نیست"
+msgstr "هم‌اکنون هیچ ایستگاهی متصل نیست"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:142
 msgid "No warnings asked for"
@@ -1992,9 +1992,7 @@ msgstr "PiB"
 msgid ""
 "Ping and other control messages, multicast, DHCP renewals and IPsec passed "
 "on to your network: what every router lets in."
-msgstr ""
-"ping و پیام‌های کنترلی دیگر، چندپخش، تمدیدهای DHCP و IPsec که به شبکه‌ی شما رد "
-"می‌شوند: همان چیزی که هر روتری می‌پذیرد."
+msgstr "ping و پیام‌های کنترلی دیگر، چندپخش، تمدیدهای DHCP و IPsec که به شبکه‌ی شما راه داده می‌شوند: همان چیزی که هر روتری می‌پذیرد."
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6817
 msgctxt "vantage"
@@ -2310,7 +2308,7 @@ msgstr "میدان ستاره"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5490
 msgid "Stations appear here as soon as they associate with one of the SSIDs."
-msgstr "ایستگاه‌ها به‌محض وابستن به یکی از SSIDها اینجا می‌آیند."
+msgstr "ایستگاه‌ها به‌محض اتصال به یکی از SSIDها اینجا می‌آیند."
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5735
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5811
@@ -2435,9 +2433,7 @@ msgstr ""
 msgid ""
 "The interface list could not be read, and the default Input policy accepts: "
 "an uplink in no zone would be open. Set Input to reject in General Settings."
-msgstr ""
-"فهرست واسط‌ها خوانده نشد و سیاست پیش‌فرض ورودی می‌پذیرد: خط اینترنتی در هیچ "
-"ناحیه‌ای باز می‌ماند. ورودی را در تنظیمات عمومی روی رد بگذارید."
+msgstr "فهرست واسط‌ها خوانده نشد و سیاست پیش‌فرض ورودی می‌پذیرد: خط اینترنتی که در هیچ ناحیه‌ای نباشد باز می‌ماند. ورودی را در تنظیمات عمومی روی رد بگذارید."
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6448
 msgid "The name the device announces (WPS)"
@@ -2499,10 +2495,7 @@ msgid ""
 "This line has a private address (%s): another router, or the provider, "
 "translates addresses in front of this one (double NAT). Port forwards can be "
 "reached from the internet only where that one passes them on."
-msgstr ""
-"این خط نشانی خصوصی دارد (%s): روتری دیگر یا فراهم‌کننده پیش از آن نشانی‌ها را "
-"ترجمه می‌کند (NAT دوگانه). هدایت‌های پورت فقط جایی از اینترنت در دسترس‌اند که "
-"آن یکی ردشان کند."
+msgstr "این خط نشانی خصوصی دارد (%s): روتری دیگر یا فراهم‌کننده پیش از آن نشانی‌ها را ترجمه می‌کند (NAT دوگانه). هدایت‌های پورت فقط جایی از اینترنت در دسترس‌اند که آن یکی عبورشان دهد."
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6764
 msgid ""
@@ -2531,10 +2524,7 @@ msgid ""
 "This page cannot tell where IPv6 on %s comes in from. If another router sits "
 "in front of this device, as with an access point, that router's firewall "
 "decides what gets through. Check it and the firewall pages here."
-msgstr ""
-"این صفحه نمی‌تواند بگوید IPv6 روی %s از کجا می‌آید. اگر روتری دیگر پیش از این "
-"دستگاه باشد، همان‌گونه که با نقطه‌ی دسترسی هست، دیوار آتشِ آن روتر می‌گوید چه "
-"چیزی رد می‌شود. آن را و صفحه‌های دیوار آتشِ اینجا را بررسی کنید."
+msgstr "این صفحه نمی‌تواند بگوید IPv6 روی %s از کجا می‌آید. اگر روتری دیگر پیش از این دستگاه باشد، همان‌گونه که با نقطه‌ی دسترسی هست، دیوار آتشِ آن روتر تعیین می‌کند چه چیزی عبور کند. آن را و صفحه‌های دیوار آتشِ اینجا را بررسی کنید."
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6652
 msgid "This radio is not reported any more."
@@ -2542,11 +2532,11 @@ msgstr "این رادیو دیگر گزارش نمی‌شود."
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/firewall.js:221
 msgid "This setup is beyond what this overview checks"
-msgstr "این چیدمان بیرون از آن است که این نما بررسی می‌کند"
+msgstr "این پیکربندی فراتر از چیزی است که این نمای کلی بررسی می‌کند"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6271
 msgid "This station is not associated right now."
-msgstr "این ایستگاه هم‌اکنون وابسته نیست."
+msgstr "این ایستگاه هم‌اکنون متصل نیست."
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:5170
 msgid "Through this router, from its connection tracking (read every %d s)"
@@ -2757,9 +2747,7 @@ msgstr "افزونه‌ی Vantage روی آن نصب نیست"
 msgid ""
 "Vantage dashboard: client names from reverse DNS (lets the holder make the "
 "device send DNS PTR queries to any DNS server and port it names)"
-msgstr ""
-"داشبورد Vantage: نام کارخواهان از DNS معکوس (می‌گذارد دارنده‌اش دستگاه را "
-"وادار کند پرسش‌های PTR را به هر کارساز و پورتی که نام می‌برد بفرستد)"
+msgstr "داشبورد Vantage: نام کارخواهان از DNS معکوس (می‌گذارد دارنده‌اش دستگاه را وادار کند پرسش‌های DNS PTR را به هر کارساز DNS و پورتی که نام می‌برد بفرستد)"
 
 #: luci-app-vantage/root/usr/share/rpcd/acl.d/luci-app-vantage.json:34
 msgid ""
@@ -2767,11 +2755,7 @@ msgid ""
 "out of the warnings (luci.vantage set_alias, set_port and set_quiet: "
 "validated names and quiet MACs in /etc/config/vantage only, at most 512 "
 "station names, 64 port names and 512 quiet MACs)"
-msgstr ""
-"داشبورد Vantage: نام‌گذاری ایستگاه‌ها و پورت‌ها و بیرون گذاشتن سیگنال ضعیف یک "
-"ایستگاه از هشدارها (luci.vantage set_alias و set_port و set_quiet: نام‌های "
-"سنجیده‌شده و MACهای آرام، فقط در /etc/config/vantage، حداکثر 512 نام ایستگاه، "
-"64 نام پورت و 512 MAC آرام)"
+msgstr "داشبورد Vantage: نام‌گذاری ایستگاه‌ها و پورت‌ها و بیرون گذاشتن سیگنال ضعیف یک ایستگاه از هشدارها (luci.vantage set_alias و set_port و set_quiet: نام‌های اعتبارسنجی‌شده و MACهای آرام، فقط در /etc/config/vantage، حداکثر 512 نام ایستگاه، 64 نام پورت و 512 MAC آرام)"
 
 #: luci-app-vantage/root/usr/share/rpcd/acl.d/luci-app-vantage.json:3
 msgid ""
@@ -2790,21 +2774,7 @@ msgid ""
 "(luci.vantage.ports counters: starts ethtool -S for each of the device's own "
 "DSA ports, where ethtool is installed, or swconfig to read the WAN port's "
 "counters of an older switch)"
-msgstr ""
-"داشبورد Vantage: وضعیت فقط‌خواندنی دستگاه، خط اینترنت، رادیوها و ایستگاه‌ها "
-"(پیکربندی بی‌سیم بی‌کلیدها، از راه luci.vantage wireless)، حسگرهای دمایش "
-"(luci.vantage thermal)، میزبان‌های سیمی‌ای که پل‌هایش آموخته‌اند و، روی شبکه‌ای "
-"بی‌پل، آن‌هایی که در جدول همسایه‌های هسته‌اند (luci.vantage wired: MAC، پورت یا "
-"دستگاه و زمان آخرین مشاهده، و اینکه VLAN یک پورت کدام پورت‌های سوئیچ را "
-"دارد)، وضعیت پیوند آن پورت‌های سوئیچ (luci getSwconfigPortState)، مسیر "
-"پیش‌فرضی که هسته به اینترنت می‌رود (luci.vantage routes: خانواده، دستگاه و "
-"سنجه، بی‌دروازه)، کف نویز هر رادیو (luci.vantage survey: نظرسنجی کانال، "
-"خوانده از راه nl80211)، روی رادیوهای Qualcomm qcawificfg80211 شمارنده‌های "
-"بایت و بسته‌ی ایستگاه‌ها (luci.vantage stations: یک درخواست ایستگاه nl80211 "
-"برای هر ایستگاه)، و شمارنده‌های بایتی که تراشه‌ی سوئیچ برای پورت‌هایش نگه "
-"می‌دارد (luci.vantage.ports counters: ethtool -S را برای هر یک از پورت‌های DSA "
-"خودِ دستگاه راه می‌اندازد، جایی که ethtool نصب است، یا swconfig را برای خواندن "
-"شمارنده‌های پورت WAN یک سوئیچ قدیمی‌تر)"
+msgstr "داشبورد Vantage: وضعیت فقط‌خواندنی دستگاه، خط اینترنت، رادیوها و ایستگاه‌ها (پیکربندی بی‌سیم بی‌کلیدها، از راه luci.vantage wireless)، حسگرهای دمایش (luci.vantage thermal)، میزبان‌های سیمی‌ای که پل‌هایش آموخته‌اند و، روی شبکه‌ای بی‌پل، آن‌هایی که در جدول همسایه‌های هسته‌اند (luci.vantage wired: MAC، پورت یا دستگاه و زمان آخرین مشاهده، و اینکه VLAN یک پورت کدام پورت‌های سوئیچ را دارد)، وضعیت پیوند آن پورت‌های سوئیچ (luci getSwconfigPortState)، مسیر پیش‌فرضی که هسته به اینترنت می‌رود (luci.vantage routes: خانواده، دستگاه و سنجه، بی‌دروازه)، کف نویز هر رادیو (luci.vantage survey: پیمایش کانال، خوانده از راه nl80211)، روی رادیوهای Qualcomm qcawificfg80211 شمارنده‌های بایت و بسته‌ی ایستگاه‌ها (luci.vantage stations: یک درخواست ایستگاه nl80211 برای هر ایستگاه)، و شمارنده‌های بایتی که تراشه‌ی سوئیچ برای پورت‌هایش نگه می‌دارد (luci.vantage.ports counters: ethtool -S را برای هر یک از پورت‌های DSA خودِ دستگاه راه می‌اندازد، جایی که ethtool نصب است، یا swconfig را برای خواندن شمارنده‌های پورت WAN یک سوئیچ قدیمی‌تر)"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:3678
 msgid "Vantage's access point add-on is not installed on it"
@@ -2954,7 +2924,7 @@ msgstr "سیگنال ضعیف"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:172
 msgid "Weak signal %s; may roam poorly"
-msgstr "سیگنال ضعیف %s؛ شاید گردش خوبی نداشته باشد"
+msgstr "سیگنال ضعیف %s؛ شاید رومینگ خوبی نداشته باشد"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:145
 msgid "Weakest of %d client"
@@ -3222,7 +3192,7 @@ msgstr "kbit/s"
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4583
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:4822
 msgid "last 5 min"
-msgstr "۵ دقیقه‌ی گذشته"
+msgstr "5 دقیقه‌ی گذشته"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:190
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/wifi.js:105
@@ -3290,7 +3260,7 @@ msgstr "اکنون"
 
 #: luci-app-vantage/htdocs/luci-static/resources/vantage/insight.js:65
 msgid "now %s down, %s up"
-msgstr "اکنون %s پایینده، %s بالاست"
+msgstr "اکنون %s دریافت، %s ارسال"
 
 #: luci-app-vantage/htdocs/luci-static/resources/view/vantage/overview.js:6334
 msgid "older than the radio (%s)"

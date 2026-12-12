@@ -71,12 +71,7 @@ msgid ""
 "the devices online; no login link, no keys). Read-only. Not part of the "
 "dashboard's own group: grant it with luci-app-vantage to a login that may "
 "see the tailnet too"
-msgstr ""
-"داشبورد Vantage: کاشی Tailscale (وضعیت vantage.tile.tailnet: شبکه‌ی Tailscale "
-"این روتر همان‌طور که tailscaled گزارش می‌دهد، وضعیت، نشانی‌ها، مسیرها و "
-"دستگاه‌های آنلاین آن؛ بی‌هیچ پیوند ورود و بی‌هیچ کلیدی). فقط‌خواندنی. بخشی از "
-"گروه خود داشبورد نیست: برای ورودی‌ای که مجاز است شبکه‌ی Tailscale را هم ببیند، "
-"آن را همراه luci-app-vantage بدهید"
+msgstr "داشبورد Vantage: کاشی Tailscale (vantage.tile.tailnet status: شبکه‌ی Tailscale این روتر همان‌طور که tailscaled گزارش می‌دهد، وضعیت، نشانی‌ها، مسیرها و دستگاه‌های آنلاین آن؛ بی‌هیچ پیوند ورود و بی‌هیچ کلیدی). فقط‌خواندنی. بخشی از گروه خود داشبورد نیست: برای ورودی‌ای که مجاز است شبکه‌ی Tailscale را هم ببیند، آن را همراه luci-app-vantage بدهید"
 
 #: luci-app-vantage-tailscale/root/usr/share/ucode/vantage/tailnet.uc:78
 msgid "Waiting for approval in the admin console"

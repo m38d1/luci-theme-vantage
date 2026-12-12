@@ -41,7 +41,7 @@ msgstr[1] "%d قاعده"
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:395
 msgctxt "vantage-theme"
 msgid "%s matched"
-msgstr "برخورد %s"
+msgstr "%s منطبق"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:282
 msgctxt "vantage-theme"
@@ -248,21 +248,18 @@ msgstr "خروج"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:2149
 msgid "Every 2 s"
-msgstr "هر ۲ ثانیه"
+msgstr "هر 2 ثانیه"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:2152
 msgid ""
 "Every 2 s for this router's Wi-Fi clients and hosts alone on a port; per-"
 "device traffic reads every 2 s where it can. Other rates as often as their "
 "source reads them. Low-power router turns it off."
-msgstr ""
-"هر ۲ ثانیه برای کارخواهان Wi-Fi این روتر و میزبان‌های تک‌نفره روی یک پورت؛ "
-"ترافیک هر دستگاه هم هر ۲ ثانیه خوانده می‌شود، جایی که بتواند. بقیه‌ی نرخ‌ها هر "
-"بار که منبعشان خوانده شود. حالت روتر کم‌مصرف این را خاموش می‌کند."
+msgstr "هر 2 ثانیه برای کارخواهان Wi-Fi این روتر و میزبان‌هایی که روی یک پورت تنها هستند؛ ترافیک هر دستگاه هم هر 2 ثانیه خوانده می‌شود، جایی که بتواند. بقیه‌ی نرخ‌ها هر بار که منبعشان خوانده شود. حالت روتر کم‌مصرف این را خاموش می‌کند."
 
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:2149
 msgid "Every 5 s"
-msgstr "هر ۵ ثانیه"
+msgstr "هر 5 ثانیه"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:1269
 #: luci-theme-vantage/ucode/template/themes/vantage/header.ut:141
@@ -280,10 +277,7 @@ msgid ""
 "Flow offloading is on: once a forwarded connection is established, its "
 "packets can skip prerouting, forward and postrouting, so these chains and "
 "their counters see only its first packets."
-msgstr ""
-"بازکردن به سخت‌افزار (Flow offloading) روشن است: چون یک اتصال هدایت‌شده برقرار "
-"شد، بسته‌هایش می‌توانند prerouting و forward و postrouting را رد کنند، پس این "
-"زنجیره‌ها و شمارنده‌هایشان فقط نخستین بسته‌های آن را می‌بینند."
+msgstr "Flow offloading روشن است: همین‌که یک اتصال هدایت‌شده برقرار شد، بسته‌هایش می‌توانند prerouting و forward و postrouting را دور بزنند، پس این زنجیره‌ها و شمارنده‌هایشان فقط نخستین بسته‌های آن را می‌بینند."
 
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:1632
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:1896
@@ -316,7 +310,7 @@ msgstr "آزاد"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:1934
 msgid "Grid"
-msgstr "شبکه"
+msgstr "شطرنجی"
 
 #: luci-theme-vantage/ucode/template/themes/vantage/header.ut:135
 msgctxt "vantage-theme"
@@ -467,12 +461,12 @@ msgstr "صفحه‌ی همخوانی نیست"
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:463
 msgctxt "vantage-theme"
 msgid "No rule matched"
-msgstr "هیچ قاعده‌ای برخورد نکرد"
+msgstr "هیچ قاعده‌ای منطبق نشد"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:308
 msgctxt "vantage-theme"
 msgid "No rules: %s"
-msgstr "بی‌قاعده: %s"
+msgstr "بدون قاعده: %s"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:1934
 msgctxt "vantage-theme"
@@ -540,7 +534,7 @@ msgstr "عبور: سیاست %s"
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:345
 msgctxt "vantage-theme"
 msgid "Passes unmatched"
-msgstr "ناهمخوان‌ها را رد می‌کند"
+msgstr "ناهمخوان‌ها را عبور می‌دهد"
 
 #: luci-theme-vantage/ucode/template/themes/vantage/sysauth.ut:78
 msgid "Password"
@@ -760,7 +754,7 @@ msgstr "ناهمخوان‌ها را دور می‌اندازد"
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:269
 msgctxt "vantage-theme"
 msgid "drops unmatched %s"
-msgstr "ناهمخوان‌ها را دور می‌اندازد %s"
+msgstr "%s ناهمخوان را دور می‌اندازد"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:840
 #: luci-theme-vantage/htdocs/luci-static/resources/menu-vantage.js:844
@@ -774,12 +768,12 @@ msgstr "پیمایش"
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:273
 msgctxt "vantage-theme"
 msgid "no bridge chains"
-msgstr "بی‌زنجیره‌های پل"
+msgstr "بدون زنجیره‌ی پل"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:288
 msgctxt "vantage-theme"
 msgid "no rules"
-msgstr "بی‌قاعده"
+msgstr "بدون قاعده"
 
 #: luci-theme-vantage/htdocs/luci-static/resources/vantage-theme/nftflow.js:319
 msgctxt "vantage-theme"
