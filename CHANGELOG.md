@@ -7,13 +7,219 @@ packages are listed at
 <https://github.com/anothaDev/luci-theme-vantage/releases> and in the
 [signed repositories](https://anothadev.github.io/luci-theme-vantage/).
 
-## 1.3.3 - unreleased
+## 1.3.6 - unreleased
 
-- **Theme: text follows the browser's font size setting** (#208,
-  [@hrw](https://github.com/hrw)). Every text size was fixed in pixels,
-  so a larger default font size in the browser's settings changed
-  nothing. The sizes now scale with that setting; with the browser's
-  default of 16 px they are the same as before.
+- **Radio spectrum on wide channels** (#259,
+  [@KonnoYuuki06](https://github.com/KonnoYuuki06)). On 802.11be MLO
+  links, vendor drivers and disabled radios where `iwinfo` omits
+  `center_chan1` (or reports the primary channel), wide 5 GHz, 6 GHz
+  and 2.4 GHz radio cards lost their channel blocks in 1.3.5 and left
+  empty bars behind. Vantage now resolves the standard IEEE 802.11
+  bonded channel block from the band, primary channel and configured
+  width whenever a valid `center_chan1` is not reported, and omits the
+  spectrum bar altogether when a radio's channel or width is genuinely
+  unknown.
+- **Disabled and down radios with incomplete-read tracking.** Failing
+  `iwinfo assoclist` calls on disabled, down, monitor or removed
+  dynamic-VLAN interfaces no longer mark the client list incomplete on
+  every poll or blank out the Signal card when active radios report
+  clients.
+
+## 1.3.5 - 2026-12-12
+
+- **Client presence.** An incomplete list now says so. Failed status
+  calls and truncated bridge dumps no longer mark named devices offline.
+  A station with no measurements has no experience score. The headline
+  counts local Wi-Fi clients explicitly.
+- **Network path.** A network opens its own clients, even when other
+  networks share its name or start with it. An unreachable AP keeps
+  its own empty view. Following a branch can temporarily reveal a hidden
+  Clients tile. Reopening details during the close animation works again.
+- **Accessibility.** Health cards retain their link and button roles.
+  Narrow phones give large text and radio labels more room.
+- **Radio readings.** The spectrum omits uncertain channel ranges.
+  Paired APs discard implausible 6 GHz readings. A late live report no
+  longer replaces a newer refresh on the Access points page.
+- **Polling.** Hidden WireGuard and UPnP tiles stop polling after discovery.
+  The dashboard waits up to two seconds for WireGuard in a separate
+  request. Per-device traffic polling pauses when no host can use it.
+  Hidden Clients and Throughput tiles skip rendering until shown.
+- **Installation and publishing.** The guide names packages on upgrade
+  and checks selected APKs individually. Pages checks both feeds against
+  the latest release before deployment. The multi-WAN replay now supplies
+  both IPv6 arrays needed by Status → Overview.
+- **Radios: 802.11be MLO channel width and frequency** (#250,
+  [@awsl1414](https://github.com/awsl1414)). Where `iwinfo` has no MLO
+  support and reports `NOHT` (and an out-of-band frequency), a radio
+  showed as 20 MHz without its Wi-Fi generation. A configured
+  HT/VHT/HE/EHT mode now wins over `NOHT`, an out-of-band `iwinfo`
+  frequency falls back to hostapd's or the channel's frequency, and a
+  radio whose width is genuinely unknown shows its channel alone
+  ("Ch 60") instead of 20 MHz.
+- **Dashboard & Access points page: less work per poll** (#247, #248,
+  #249, [@Avinava](https://github.com/Avinava)). The dashboard asks
+  hostapd for `get_clients` only when an interface's stations change
+  or every 30 s, and writes its session history at most every 30 s
+  (and immediately when the tab is hidden or left). The Access points
+  page reads its pairing status once a minute while polling live
+  reports every 5 s, refreshing immediately after actions or on return
+  to the tab.
+
+## 1.3.4 - 2026-12-11
+
+- **Network path: access points side by side.** Paired access points
+  are drawn in a row of their own under the path, side by side, each
+  with its networks and their clients under its card, instead of one
+  under another in the right-hand column; with more than one, the path
+  is shorter. One plugged into another comes right after it, wired from
+  it. On a phone and in the compact path they stay as they were. Where
+  the cards are narrow, as with three or more in a row, their clients'
+  addresses are left out; the clients' details have them.
+- **Network path: a shorter card for an access point** (#233, #228,
+  [@Avinava](https://github.com/Avinava)). It has its name, its address
+  and client counts in one line, and its rate; its uptime moved to the
+  tooltip. It also says which port of the router it is reached through
+  ("via lan1"). A port named as an access point's no longer looks like
+  a second one while a paired access point is on it.
+- **Network path: cards that say more** (#239, #240, #241, #242, #243,
+  [@Avinava](https://github.com/Avinava)). A network with a weak client
+  says so beside its count ("2 clients · 1 weak"), and a paired access
+  point's networks have their signal dots. Wi-Fi and wired cards carry a
+  small icon in their corner, and the Wired card is titled. A named port
+  that several devices share shows which port it is ("lan1 · 2
+  devices"). Radios and the Wired card show their rate both ways. The
+  gateway's "No default route" wraps instead of being cut.
+- **Dashboard: Top talkers fills its tile** (#230,
+  [@hrw](https://github.com/hrw)). Where the layout makes the tile
+  taller than its three rows, beside a tall one for instance, the rest
+  of it was empty. It now lists as many devices as fit there, up to
+  ten; the tile and the page keep their size. A row reached with the
+  keyboard keeps the focus when the tile refreshes.
+- **Clients list: filter by VLAN** (#232,
+  [@ok8688](https://github.com/ok8688)). Typing "vlan 3" in the filter
+  lists the wired devices tagged VLAN 3.
+- **UPnP tile: there from the start** (#205,
+  [@VIKINGYFY](https://github.com/VIKINGYFY)). The tile came with the
+  UPnP app's first answer, so where that answer took more than two
+  seconds the dashboard opened without it, and it turned up some
+  seconds or minutes later, again after every reload. It is now there
+  when the page opens and says "Reading the port maps…" until the
+  answer is in, and shows a late answer as it comes in, not up to five
+  seconds later.
+- **Access points add-on: no timers left behind** (#234,
+  [@Avinava](https://github.com/Avinava)). While the dashboard was open
+  the router's service kept a used timer every two seconds, until it
+  was restarted.
+- **Switch counters: skip ports without a link** (#237,
+  [@Avinava](https://github.com/Avinava)). With `ethtool` installed, the
+  router no longer runs it for a port without a link: less work at each
+  refresh.
+- **Wired clients: less work on a crowded network** (#244,
+  [@Avinava](https://github.com/Avinava)). With more than 512
+  addresses on its bridges, the router read the whole table at every
+  refresh. It now reads it every 30 seconds, so the wired list there
+  can be that old.
+- **Dashboard: less work on every poll and chart paint** (#235, #236,
+  [@Avinava](https://github.com/Avinava); #238). The Clients list
+  changes only what is new in a row, so text selected there stays
+  selected, and the throughput chart builds its time axis once.
+
+## 1.3.3 - 2026-12-08
+
+- **Theme: Text size under Appearance** (#208,
+  [@hrw](https://github.com/hrw)): 1×, 1.25×, 1.5× or 2×, for the whole
+  page: text, controls, icons, the dashboard and the login page. It is
+  saved on the router like the other picks. A larger size lays the page
+  out as a narrower window would, so nothing is cut off; a narrow window
+  or a phone holds the size down to what its width can show, and
+  Appearance says so. LuCI's own pixel-drawn plots (the Realtime graphs,
+  Channel Analysis) keep their size.
+- **Theme: the page follows the browser's font size setting** (#208).
+  Every size was fixed in pixels, so a larger default font size in the
+  browser's settings changed nothing. The page now scales with that
+  setting as it does with Text size, also when it is changed while a
+  page is open; with the browser's default of 16 px it is the same as
+  before. Touch targets stay 44 px with a smaller setting.
+- **Theme: iStoreOS's QuickStart and Network Guide follow the theme's
+  dark mode** (#203, [@ET-010](https://github.com/ET-010)). The two apps
+  chose light or dark by the system's colour scheme, so under a dark
+  theme on a light system their cards stayed white with unreadable text,
+  and the other way round. Their own palettes now follow the theme's
+  switch on their pages, and the parts they colour by hand (the device
+  table, its tabs, links, pager and dialogs, the home tiles and quick
+  action cards, Network Guide's headings and code) are repainted under
+  a dark theme. From QuickStart 0.18 its rebuilt home and device
+  management follow the app's own scheme (the system's, unless the
+  app's switch is set), while Network Guide follows the theme's switch;
+  charts keep the app's colours.
+- **Theme: a table that a page moves keeps its header in place.** Moved
+  into or out of a box that scrolls on its own, or when that box starts
+  or stops scrolling, its header stayed where it was until the window
+  was resized: behind the top bar, or a bar's height into the box.
+- **Theme: the Wireless scan's column titles stay at the top of the
+  dialog** while the list scrolls. They stood well down the dialog,
+  with networks passing above them.
+- **Theme: AntiBlock's Statistics wraps its long lines on phones in
+  every browser.** The System Log's phone rules reached that page too,
+  and a browser that cannot grow a text box showed its lines unwrapped.
+- **Theme: help boxes.** Moving from one (i) to another while the page
+  redrew its form could leave the second box closed, and a box could
+  open in the window's corner for an (i) that had just gone.
+- **Phones: nothing reaches past the screen's edge on a narrow phone**.
+  On a 320 px touch screen the top bar's buttons and the dashboard's
+  client cards were wider than the page. In the network path there, a
+  paired access point's client rows and the compact form's lines put
+  the name above its numbers; a network's band label could be cut off
+  beside them.
+- **Dashboard: naming a device or a port leaves other people's unsaved
+  changes alone.** If someone had staged a change to
+  `/etc/config/vantage` with `uci set` and not committed it, saving a
+  name (or "Don't warn about its signal") committed it with the name,
+  and a name that could not be written threw it away. Their change now
+  stays staged until their own `uci commit`. A new entry's section is
+  named after its device (`config port 'port_lan3'`,
+  `config client 'client_00005e005321'`) instead of counted (`port1`),
+  so a change staged for an entry that was removed since cannot land on
+  another device's; saved entries keep their names.
+- **Dashboard: a port's details.**
+  - A switch port that carries several VLANs lists the devices of all of
+    them, not only the first VLAN's.
+  - With too many devices to list, the details say so instead of "No
+    devices heard on this port"; where the Clients tile is hidden, "+N
+    more" opens the rest in place.
+  - The keyboard focus stays on the same device after a refresh, and
+    Escape closes a name form from any of its controls.
+  - A name saved for a port that is no longer reported is listed at the
+    bottom of the Ports tile and can be removed from that port's details.
+- **Dashboard: Top talkers.** An empty tile no longer says that ports
+  are shared, or that nobody is moving data, when it cannot tell; the
+  shares shown never add up to more than 100 %.
+- **Qualcomm `qcawificfg80211` radios: no false rates.** A station the
+  driver reports without byte counters shows no rate, instead of
+  0 bit/s or a spike of several Gbit/s when the counters come back.
+- **Tailscale add-on: "Routes from other devices" counts every route.**
+  A device that serves more than sixteen was counted as sixteen, so
+  "+n more" came out too low.
+- **Network path: this device's other addresses** (#213,
+  [@hrw](https://github.com/hrw)). The device's node showed one address,
+  whatever the number of its networks. It now counts its other IPv4
+  addresses beside it ("+3 more"), an access point's own LAN addresses
+  included; a click on that label lists each with its network's name.
+  The device's details have a "Networks" section with the IPv4
+  addresses of every network, up to eight a network.
+- **Other access points: clients of MediaTek and Qualcomm vendor
+  drivers** (#214, [@doudou0424](https://github.com/doudou0424)). Those
+  drivers report every client as "not authorized", and the access
+  point's report left all of them out, so its node showed no clients.
+  The report lists them now, as the device's own dashboard does. On
+  Qualcomm `qcawificfg80211` radios, whose station list has no byte
+  counters, the report takes each client's traffic from the driver, as
+  the access point's own dashboard does; a client the driver has no
+  counters for shows no rate instead of 0 bit/s. The access point needs
+  the new `luci-app-vantage-aps` too.
+- **Other access points: a client that changed networks on its access
+  point** is shown on the one it joined last. While both networks still
+  listed it, it could stay on the one it had left.
 - **Theme: the login fields are 16 px on phones and touch screens**,
   like every other field: iPhones zoom into a smaller one when it is
   tapped.
@@ -25,7 +231,8 @@ packages are listed at
   light and dark in the page, Safari 26 kept its status area and the
   strip around its toolbar in the other theme's colour. The top bar and
   the phone's bottom bar are solid there now, which is what Safari takes
-  its colours from; other browsers keep the frosted bars.
+  its colours from, and in Safari on Apple Vision Pro, which a stylesheet
+  cannot tell from an iPad; every other browser keeps the frosted bars.
 - **Dashboard: Top talkers ranks a paired access point's clients too**
   (#204, [@MohdMusab](https://github.com/MohdMusab)). With
   `luci-app-vantage-aps` the Clients list showed a satellite's clients

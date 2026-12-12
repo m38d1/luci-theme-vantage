@@ -645,11 +645,61 @@ test('networks: other interfaces, not loopback or the uplink, one per device', (
 	const up = model.resolveUplink(ifaces, {});
 	assert.equal(up.iface, 'wan');
 	assert.deepEqual(model.networks(ifaces, up), [
-		{ name: 'guest', proto: 'static', dev: 'br-guest', up: false, ipv4: null },
-		{ name: 'lan', proto: 'static', dev: 'br-lan', up: true, ipv4: '198.51.100.1/24' },
-		{ name: 'vpn', proto: 'wireguard', dev: 'wg0', up: true, ipv4: '203.0.113.1/24' }
+		{ name: 'guest', proto: 'static', dev: 'br-guest', up: false, ipv4: null, addrs: [] },
+		{ name: 'lan', proto: 'static', dev: 'br-lan', up: true, ipv4: '198.51.100.1/24', addrs: [ '198.51.100.1/24' ] },
+		{ name: 'vpn', proto: 'wireguard', dev: 'wg0', up: true, ipv4: '203.0.113.1/24', addrs: [ '203.0.113.1/24' ] }
 	]);
 	assert.deepEqual(model.networks(null, null), []);
+});
+
+test('networks: every IPv4 address the device has on one, a second network\'s on the same device too, eight at most (#213)', () => {
+	const a = n => ({ address: '192.0.2.' + n, mask: 24 });
+	const nets = model.networks([
+		{ interface: 'lan', up: true, l3_device: 'br-lan', proto: 'static', 'ipv4-address': [ a(1), a(2), null, { mask: 24 } ] },
+		/* an alias of lan's: no entry of its own (one per device), its address under lan */
+		{ interface: 'lan_b', up: true, l3_device: 'br-lan', proto: 'static', 'ipv4-address': [ { address: '198.51.100.1', mask: 24 }, a(1) ] },
+		{ interface: 'many', up: true, l3_device: 'br-many', proto: 'static', 'ipv4-address': Array.from({ length: 12 }, (_, i) => a(100 + i)) },
+		{ interface: 'many_b', up: true, l3_device: 'br-many', proto: 'static', 'ipv4-address': [ a(200) ] },
+		{ interface: 'wan', up: true, l3_device: 'eth1', proto: 'dhcp', 'ipv4-address': [ { address: '203.0.113.2', mask: 24 } ] }
+	], { iface: 'wan', l3dev: 'eth1' });
+	assert.deepEqual(nets.map(n => [ n.name, n.ipv4, n.addrs ]), [
+		[ 'lan', '192.0.2.1/24', [ '192.0.2.1/24', '192.0.2.2/24', '198.51.100.1/24' ] ],
+		[ 'many', '192.0.2.100/24', Array.from({ length: 8 }, (_, i) => '192.0.2.' + (100 + i) + '/24') ]
+	]);
+});
+
+/* review of 1.3.3, 7: the path's node and the details read the device's addresses from a list that left the lines out: an access point's LAN
+   is its line; and an entry kept its first network's state for a sibling's addresses */
+test('addrNets: every network of the device with its IPv4 addresses, a line to the internet too; each address with its own network and state (#213)', () => {
+	const a = (n, net) => ({ address: (net || '192.0.2.') + n, mask: 24 });
+	const ifaces = [
+		{ interface: 'loopback', up: true, l3_device: 'lo', proto: 'static', 'ipv4-address': [ { address: '127.0.0.1', mask: 8 } ] },
+		/* a bridged access point: lan holds the default route, so it is the line, with two addresses */
+		{ interface: 'lan', up: true, l3_device: 'br-lan', device: 'br-lan', proto: 'static', 'ipv4-address': [ a(2), a(3), null, { mask: 24 } ], route: [ { target: '0.0.0.0', mask: 0, nexthop: '192.0.2.1' } ] },
+		/* a network that is down, and one on the same device that is up with an address: the first by name is the entry */
+		{ interface: 'iot', up: false, l3_device: 'br-iot', proto: 'static', 'ipv4-address': [] },
+		{ interface: 'iot_b', up: true, l3_device: 'br-iot', proto: 'static', 'ipv4-address': [ a(1, '198.51.100.'), a(9, '198.51.100.') ] },
+		/* the same address on two networks of one device is one address, up where either is */
+		{ interface: 'lab', up: false, l3_device: 'br-lab', proto: 'static', 'ipv4-address': [ a(1, '203.0.113.') ] },
+		{ interface: 'lab_b', up: true, l3_device: 'br-lab', proto: 'static', 'ipv4-address': [ a(1, '203.0.113.'), a(2, '203.0.113.') ] },
+		{ interface: 'many', up: true, l3_device: 'br-many', proto: 'static', 'ipv4-address': Array.from({ length: 12 }, (_, i) => a(100 + i)) },
+		{ interface: 'bare', up: true, l3_device: 'br-bare', proto: 'static', 'ipv4-address': [] },
+		{ interface: 'off', up: false, proto: 'static' }
+	];
+	const of = (name, up) => addr => ({ addr, name, up });
+	assert.deepEqual(model.addrNets(ifaces), [
+		{ name: 'bare', dev: 'br-bare', up: true, addrs: [] },
+		{ name: 'iot', dev: 'br-iot', up: true, addrs: [ '198.51.100.1/24', '198.51.100.9/24' ].map(of('iot_b', true)) },
+		{ name: 'lab', dev: 'br-lab', up: true, addrs: [ { addr: '203.0.113.1/24', name: 'lab', up: true }, { addr: '203.0.113.2/24', name: 'lab_b', up: true } ] },
+		{ name: 'lan', dev: 'br-lan', up: true, addrs: [ '192.0.2.2/24', '192.0.2.3/24' ].map(of('lan', true)) },
+		{ name: 'many', dev: 'br-many', up: true, addrs: Array.from({ length: 8 }, (_, i) => '192.0.2.' + (100 + i) + '/24').map(of('many', true)) },
+		{ name: 'off', dev: null, up: false, addrs: [] }
+	]);
+	assert.deepEqual([ model.addrNets(null), model.addrNets([ null, {}, { interface: 7 } ]) ], [ [], [] ]);
+	/* the model has it beside the path's networks, which leave the line out as before */
+	const m = model.build({ ifaces, devs: { 'br-lan': { devtype: 'bridge', 'bridge-members': [ 'eth0' ] }, eth0: { devtype: 'ethernet', carrier: true, speed: '1000F' } } });
+	assert.equal(m.uplink.iface, 'lan');
+	assert.deepEqual([ m.networks.map(n => n.name), m.addrNets.map(n => n.name) ], [ [ 'bare', 'iot', 'lab', 'many', 'off' ], [ 'bare', 'iot', 'lab', 'lan', 'many', 'off' ] ]);
 });
 
 test('temps: hottest first, millidegrees to degrees, implausible readings left out', () => {
@@ -811,6 +861,68 @@ test('build: the survey\'s noise floor wins, on the channel hostapd reports', ()
 	const m = model.build(r);
 	assert.equal(m.radios[1].noise, null, 'ath12k\'s placeholder stays unknown');
 	assert.equal(m.radios[1].noiseRaw, -121, 'and is shown as one');
+});
+
+test('build: 802.11be MLO link where iwinfo reports NOHT and an out-of-band frequency keeps configured htmode and in-band frequency (#250)', () => {
+	const mlo = {
+		wifi: {
+			radio1: { up: true, config: { band: '5g', channel: '60', htmode: 'EHT160' },
+				interfaces: [ { section: 's1', ifname: 'phy5g-ap0', config: { ssid: 'MLO', mode: 'ap' } } ] }
+		},
+		iwinfo: { 'phy5g-ap0': { channel: 60, frequency: 6250, htmode: 'NOHT' } },
+		survey: { 'phy5g-ap0': [ { mhz: 5300, noise: -93 }, { mhz: 6250, noise: -70 } ] }
+	};
+	const r1 = model.build(mlo).radios[0];
+	assert.deepEqual([ r1.band, r1.htmode, r1.std, r1.gen, r1.width, r1.freq, r1.noise ],
+		[ '5g', 'EHT160', 'EHT', 'Wi-Fi 7', 160, 5300, -93 ], 'configured EHT160 wins over NOHT; frequency falls back to channel 60 on 5 GHz');
+	assert.deepEqual([ r1.spectrum.centre, r1.spectrum.lo, r1.spectrum.hi ], [ 5250, 5170, 5330 ], '5 GHz bonded 160 MHz block resolves from primary channel when center_chan1 is absent (#259)');
+	const iw = mlo.iwinfo['phy5g-ap0'];
+	iw.center_chan1 = 50;
+	const sp = model.build(mlo).radios[0].spectrum;
+	assert.deepEqual([ sp.centre, sp.lo, sp.hi ], [ 5250, 5170, 5330 ]);
+	iw.center_chan1 = 60;
+	const fb = model.build(mlo).radios[0].spectrum;
+	assert.deepEqual([ fb.centre, fb.lo, fb.hi ], [ 5250, 5170, 5330 ], 'primary echoed as center_chan1 falls back to the real bonded block');
+	delete iw.center_chan1;
+	iw.channel = 0;
+	mlo.wifi.radio1.config.channel = 'auto';
+	assert.equal(model.build(mlo).radios[0].freq, null, 'never fall back to the rejected frequency');
+	assert.equal(model.build(mlo).radios[0].spectrum, null, 'unknown channel produces no spectrum');
+	iw.channel = 60;
+
+	/* 6 GHz 320 MHz MLO link without center_chan1 resolves 320-1 block and respects explicit 320-2 center_chan1 (#259) */
+	const mlo6 = {
+		wifi: {
+			radio2: { up: true, config: { band: '6g', channel: '37', htmode: 'EHT320' },
+				interfaces: [ { section: 's2', ifname: 'phy6g-ap0', config: { ssid: 'MLO', mode: 'ap' } } ] }
+		},
+		iwinfo: { 'phy6g-ap0': { channel: 37, frequency: 6135, htmode: 'NOHT' } }
+	};
+	const r6 = model.build(mlo6).radios[0];
+	assert.deepEqual([ r6.spectrum.centre, r6.spectrum.lo, r6.spectrum.hi ], [ 6105, 5945, 6265 ]);
+	mlo6.iwinfo['phy6g-ap0'].center_chan1 = 63;
+	const r6b = model.build(mlo6).radios[0];
+	assert.deepEqual([ r6b.spectrum.centre, r6b.spectrum.lo, r6b.spectrum.hi ], [ 6265, 6105, 6425 ]);
+
+	/* hostapd get_status provides the real in-band frequency when available */
+	mlo.hapdStatus = { 'phy5g-ap0': { freq: 5300, channel: 60 } };
+	assert.equal(model.build(mlo).radios[0].freq, 5300);
+
+	/* a real runtime htmode (such as DFS narrowing HE160 -> HE80) still wins over config */
+	const dfs = model.build({
+		wifi: { radio1: { up: true, config: { band: '5g', channel: '36', htmode: 'HE160' },
+			interfaces: [ { section: 's1', ifname: 'phy5g-ap0', config: { ssid: 'Home', mode: 'ap' } } ] } },
+		iwinfo: { 'phy5g-ap0': { channel: 36, frequency: 5180, htmode: 'HE80' } }
+	}).radios[0];
+	assert.deepEqual([ dfs.htmode, dfs.width, dfs.gen ], [ 'HE80', 80, 'Wi-Fi 6' ]);
+
+	/* a genuinely legacy radio without an HT/VHT/HE/EHT config still reads as NOHT 20 MHz */
+	const leg = model.build({
+		wifi: { radio0: { up: true, config: { band: '2g', channel: '6' },
+			interfaces: [ { section: 's0', ifname: 'phy2g-ap0', config: { ssid: 'Old', mode: 'ap' } } ] } },
+		iwinfo: { 'phy2g-ap0': { channel: 6, frequency: 2437, htmode: 'NOHT' } }
+	}).radios[0];
+	assert.deepEqual([ leg.htmode, leg.width, leg.std, leg.freq ], [ 'NOHT', 20, null, 2437 ]);
 });
 
 test('build: user alias wins over every other source', () => {
@@ -1929,9 +2041,45 @@ test('build: apHosts names each access point by its MAC where this device hears 
 	assert.deepEqual({ ...model.build(apDevice({ aps: [ ap(AP1, 'ap-hall', report({})), ap(AP2, 'ap-den', report({ mac: HALL_MAC })) ] })).apHosts }, {});
 });
 
+test('build: an access point\'s port is the one of this device it is heard on; none for one heard nowhere, under another, or through the uplink', () => {
+	const DEN = '02:00:5e:10:00:02';
+	const rep = (mac, wired) => report({ mac, stations: [], wired: (wired || []).map(m => ({ mac: m, port: 'lan4', speed: 1000 })) });
+	const ports = (aps, raw) => model.build(raw({ aps })).accessPoints.map(a => [ a.name, a.port ]);
+	const hall = wired => ap(AP1, 'ap-hall', rep(HALL_MAC, wired)), den = () => ap(AP2, 'ap-den', rep(DEN));
+	/* HALL_MAC is on the router's lan1; ap-den is heard nowhere (as one linked over Wi-Fi is) */
+	assert.deepEqual(ports([ hall(), den() ], c => router(c)), [ [ 'ap-hall', 'lan1' ], [ 'ap-den', null ] ]);
+	/* ap-den plugged into ap-hall: its place is under ap-hall, which has the port */
+	const both = c => router(c, { fdb: router(null).fdb.concat([ { mac: DEN, port: 'lan1', bridge: 'br-lan', seen: 1 } ]) });
+	assert.deepEqual(ports([ hall([ DEN ]), den() ], both), [ [ 'ap-hall', 'lan1' ], [ 'ap-den', null ] ]);
+	/* one that is not reporting has no MAC to be placed by */
+	assert.deepEqual(ports([ ap(AP1, 'ap-hall', null, { state: 'offline', error: 'unreachable' }) ], c => router(c)), [ [ 'ap-hall', null ] ]);
+	/* linked over Wi-Fi: heard on a radio of this device, not on a wire */
+	const air = c => router(c, { fdb: router(null).fdb.concat([ { mac: DEN, port: 'phy0-ap0', bridge: 'br-lan', seen: 1 } ]) });
+	assert.deepEqual(ports([ den() ], air), [ [ 'ap-den', null ] ]);
+	/* every line down: the network the uplink falls back to is no line, and the port stays */
+	const down = c => router(c, { ifaces: router(null).ifaces.map(i => i.interface === 'wan' ? { interface: 'wan', up: false } : i) });
+	assert.deepEqual(ports([ hall() ], down), [ [ 'ap-hall', 'lan1' ] ]);
+	/* an access point whose gateway has no known MAC: any host of that bridge may be upstream, whichever of its ports it is on */
+	assert.deepEqual(ports([ hall() ], c => apDevice(c, { hints: {} })), [ [ 'ap-hall', null ] ]);
+	const two = apDevice(null), twoPorts = { devs: { ...two.devs, 'br-lan': { ...two.devs['br-lan'], 'bridge-members': [ 'lan1', 'lan2', 'phy0-ap0' ] }, lan2: { ...two.devs.lan1 } },
+		fdb: two.fdb.map(h => h.mac === HALL_MAC ? { ...h, port: 'lan2' } : h) };
+	assert.deepEqual(ports([ hall() ], c => apDevice(c, twoPorts)), [ [ 'ap-hall', 'lan2' ] ], 'its gateway is known: on the other port');
+	assert.deepEqual(ports([ hall() ], c => apDevice(c, { ...twoPorts, hints: {} })), [ [ 'ap-hall', null ] ]);
+	/* on an access point, one heard through the uplink port is upstream, not on a port of its own */
+	assert.deepEqual(ports([ hall() ], c => apDevice(c)), [ [ 'ap-hall', null ] ]);
+});
+
 /* a router with wired access points: its bridge hears their stations on
    the access point's port; the one it reports as its station moves */
 const roam = (mac, signal, ifname) => ({ mac, ifname: ifname || 'phy1-ap0', signal, rxRate: 72200, txRate: 144400, rx: 8000, tx: 64000, connected: 30 });
+
+/* review of 1.3.3, 8: the report sends null where the access point cannot read a station's bytes (a Qualcomm driver) */
+test('build: a paired access point\'s station whose report has no traffic for it (null, one way or both) has no rate, not a rate of zero', () => {
+	const rate = more => model.build(router({ aps: [ ap(AP1, 'ap-hall', report({ stations: [ Object.assign(roam('00:00:5e:00:53:31', -58), more) ], wired: [] })) ] }))
+		.clients.filter(x => x.mac === '00:00:5e:00:53:31')[0].ap.rate;
+	assert.deepEqual([ rate({ rx: null, tx: null }), rate({ rx: null }), rate({ tx: undefined }) ], [ null, null, null ]);
+	assert.deepEqual([ rate({}), rate({ rx: 0, tx: 0 }) ], [ { rx: 8000, tx: 64000 }, { rx: 0, tx: 0 } ], 'a measured zero is a rate');
+});
 
 test('build: a wired host heard on an access point\'s port that it reports as its station becomes that station: the router\'s names, its signal and rates', () => {
 	const base = model.build(router(null, { aliases: { '00:00:5e:00:53:31': { name: 'Office printer', sid: 'cfg01' } } }));
@@ -2678,6 +2826,31 @@ test('ports: a swconfig switch: its ports as the plugin maps them, each once; th
 	/* no map (a DSA device, an older plugin, a failed call): nothing of a switch, and no error */
 	for (const none of [ null, undefined, [], 'x', { 'eth0.1': null }, { 'eth0.1': { name: '../x', vlan: 1, ports: [ lan(1) ] } } ])
 		assert.ok(model.ports({ eth1: ethDev() }, none, state, [], [], []).every(x => !x.sw), JSON.stringify(none));
+});
+
+test('ports: a swconfig trunk: a port that is the one port of several VLANs has the hosts of each of their devices', () => {
+	const lan = n => ({ num: n, role: 'lan', index: n });
+	/* LAN 3 carries VLANs 10 and 20 tagged and is the one port of each; VLAN 30 is on LAN 1 and LAN 2, both with a link */
+	const switches = {
+		'eth0.10': { name: 'switch0', vlan: 10, ports: [ lan(3) ] },
+		'eth0.20': { name: 'switch0', vlan: 20, ports: [ lan(3) ] },
+		'eth0.30': { name: 'switch0', vlan: 30, ports: [ lan(1), lan(2) ] }
+	};
+	const vlan = { devtype: 'vlan', up: true, carrier: true, 'link-supported': PORT_MODES };
+	const devs = { eth0: ethDev(), 'eth0.10': vlan, 'eth0.20': vlan, 'eth0.30': vlan };
+	const st = (n, link) => ({ port: n, link, speed: link ? 1000 : 0, duplex: true });
+	const state = { switch0: [ st(0, true), st(1, true), st(2, true), st(3, true) ] };
+	const hosts = [ { mac: '00:00:5e:00:53:41', port: 'eth0.10' }, { mac: '00:00:5e:00:53:42', port: 'eth0.20' }, { mac: '00:00:5e:00:53:43', port: 'eth0.20' }, { mac: '00:00:5e:00:53:44', port: 'eth0.30' } ];
+	const p = model.ports(devs, switches, state, [], hosts, []);
+	assert.deepEqual(p.map(x => [ x.id, x.dev, x.devs, x.hosts ]), [
+		[ 'switch0 1', null, [], null ], [ 'switch0 2', null, [], null ],
+		[ 'switch0 3', 'eth0.10', [ 'eth0.10', 'eth0.20' ], 3 ]
+	], 'the hosts of both VLAN devices are behind LAN 3; VLAN 30\'s cannot be told apart by port');
+	/* a VLAN that also reaches another port with a link is not that port's alone: its device stays out of the set */
+	const mixed = model.ports(devs, Object.assign({}, switches, { 'eth0.20': { name: 'switch0', vlan: 20, ports: [ lan(2), lan(3) ] } }), state, [], hosts, []);
+	assert.deepEqual(mixed.map(x => [ x.id, x.devs, x.hosts ])[2], [ 'switch0 3', [ 'eth0.10' ], 1 ]);
+	/* a port that is a device lists its own */
+	assert.deepEqual(model.ports({ eth0: ethDev(), eth1: ethDev() }, {}, {}, [], [], []).map(x => [ x.dev, x.devs ]), [ [ 'eth0', [ 'eth0' ] ], [ 'eth1', [ 'eth1' ] ] ]);
 });
 
 test('ports: the wired hosts learned on a port are counted on it, a paired access point\'s on none', () => {
